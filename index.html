@@ -10,7 +10,7 @@
 <body>
 <header><div class="wrap">
 <a class="logo" href="#home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#096653"/><path d="M5 19H11L15 9L20 27L24 16L27 19H31" stroke="white" stroke-width="2.3" fill="none" stroke-linejoin="round"/></svg>苏培创</a>
-<nav><a href="#projects">精选项目</a><a href="#more">更多作品</a><a href="#about">教育与技能</a><a href="#contact">联系我</a></nav>
+<nav><a href="#projects">精选项目</a><a href="#more">更多作品</a><a href="#about">教育与荣誉</a><a href="#contact">联系我</a></nav>
 <a class="pdf" href="assets/SuPeichuang_PowerElectronics_Resume.pdf" download><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13"/></svg>下载简历</a>
 </div></header>
 <main id="home">
@@ -23,9 +23,10 @@
 <p>专注开关电源与数字控制。独立完成 300 W 电源的硬件设计、固件开发和整机测试。</p>
 <div class="actions"><a class="primary" href="#projects">查看项目 <b>↓</b></a><a href="assets/SuPeichuang_PowerElectronics_Resume.pdf" target="_blank" rel="noopener">预览简历 <b>↗</b></a></div>
 </div>
-<figure>
-<img src="assets/images/llc-board.jpg" alt="数字半桥 LLC 样机" fetchpriority="high">
-<figcaption><div aria-live="polite"><label>01 / 03</label><strong>数字半桥 LLC 样机</strong></div><button aria-label="上一张">←</button><button aria-label="下一张">→</button></figcaption>
+<figure class="certificate">
+<button class="zoom" aria-label="放大 TI 杯全国三等奖证书">
+<img src="assets/images/ti-cup-cert.jpg" alt="TI 杯全国三等奖证书" fetchpriority="high"></button>
+<figcaption><div aria-live="polite"><label>01 / 04</label><strong>TI 杯全国三等奖证书</strong></div><button aria-label="上一张">←</button><button aria-label="下一张">→</button></figcaption>
 </figure>
 </section>
 <div class="tint"><section id="projects" class="wrap">
@@ -50,27 +51,29 @@
   <button class="extra" type="button"><img loading="lazy" src="assets/images/ros.png" alt="ROS2 自主导航小车"><strong>ROS2 自主导航小车</strong><span>融合激光雷达、深度相机和超声波数据，实现建图、定位和自主避障。</span></button>
 </div></section>
 <section class="wrap grid" id="about">
-<div><h2>教育背景</h2><h3>深圳技术大学</h3><p>电子科学与技术 · 2024.09 – 2028.06</p><p>GPA 3.57 / 4.50 · 专业排名 29 / 184<br>英语四级 541 分</p></div>
-<div><h2>竞赛荣誉</h2><h3>TI 杯全国三等奖</h3><p>全国大学生电子设计竞赛模拟电子系统设计专题 · <a href="assets/images/ti-cup-cert.jpg">查看证书 ↗</a></p><p>全国大学生电子设计竞赛广东赛区一等奖<br>嵌入式芯片与系统设计竞赛南部赛区三等奖</p></div>
+<div><h2>教育背景</h2><h3>深圳技术大学</h3><p>电子科学与技术 · 2024.09 – 2028.06</p><p>GPA 3.57 / 4.50 · 专业排名 29 / 184<br>英语四级 541 分 · <a href="assets/proofs/cet4.pdf" target="_blank" rel="noopener">查看成绩单 ↗</a></p></div>
+<div><h2>竞赛荣誉</h2><h3>TI 杯全国三等奖</h3><p>全国大学生电子设计竞赛模拟电子系统设计专题 · <a href="assets/images/ti-cup-cert.jpg" target="_blank" rel="noopener">查看证书 ↗</a></p><p>全国大学生电子设计竞赛广东赛区一等奖<br><a href="assets/proofs/campus.pdf" target="_blank" rel="noopener">电赛校内选拔赛一等奖 ↗</a><br><a href="assets/proofs/embedded.jpg" target="_blank" rel="noopener">嵌入式竞赛南部赛区三等奖 ↗</a></p></div>
 <div><h2>专业技能</h2><h3>电源设计与测试</h3><p>嘉立创 EDA 原理图与 PCB 设计、磁件绕制、示波器与功率分析仪测试。</p><p>STM32G474 数字控制、C 语言开发、MATLAB / Simulink 仿真。</p></div>
 </section>
 </main>
 <footer id="contact"><div class="wrap"><h2>联系我</h2><a href="tel:15521621623">155 2162 1623</a><a href="mailto:202400102036@stumail.sztu.edu.cn">202400102036@stumail.sztu.edu.cn</a><a href="#home">返回顶部 ↑</a></div></footer>
-<dialog aria-label="作品实拍"><button aria-label="关闭大图">×</button><img alt=""><strong></strong></dialog>
+<dialog aria-label="图片预览"><button aria-label="关闭大图">×</button><img alt=""><strong></strong></dialog>
 <script>
-const shots=[['llc-board','数字半桥 LLC 样机'],['cascade-bench','300 W 两级电源联调现场'],['acac-system','130 W AC-AC 变换器']];
+const shots=[['ti-cup-cert','TI 杯全国三等奖证书'],['llc-board','数字半桥 LLC 样机'],['cascade-bench','300 W 两级电源联调现场'],['acac-system','130 W AC-AC 变换器']];
 let index=0;
 const photo=document.querySelector('figure img');
-document.querySelectorAll('figure button').forEach((button,i)=>button.onclick=()=>{
+document.querySelectorAll('figcaption button').forEach((button,i)=>button.onclick=()=>{
   index=(index+(i?1:-1)+shots.length)%shots.length;
   const [file,title]=shots[index];
   photo.src='assets/images/'+file+'.jpg';
   photo.alt=title;
+  photo.closest('figure').classList.toggle('certificate',file==='ti-cup-cert');
+  photo.parentElement.setAttribute('aria-label','放大 '+title);
   document.querySelector('figure strong').textContent=title;
-  document.querySelector('figure label').textContent='0'+(index+1)+' / 03';
+  document.querySelector('figure label').textContent='0'+(index+1)+' / 0'+shots.length;
 });
 const modal=document.querySelector('dialog');
-document.querySelectorAll('.extra').forEach(button=>button.onclick=()=>{
+document.querySelectorAll('.extra, .zoom').forEach(button=>button.onclick=()=>{
   const img=button.querySelector('img');
   modal.querySelector('img').src=img.src;
   modal.querySelector('strong').textContent=img.alt;
