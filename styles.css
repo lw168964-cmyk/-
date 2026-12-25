@@ -1778,3 +1778,83 @@ button {
 .photo img {width:100%;aspect-ratio:1.55;object-fit:cover}
 @media(max-width:360px){.header-inner{gap:4px}.brand .status-pill{display:none}.container{min-width:0}body{overflow-x:clip}}
 
+
+.diagram-scroll { overflow-x: auto; }
+
+.topo-svg {
+  width: 100%;
+  min-width: 980px;
+  height: auto;
+  display: block;
+}
+
+.topo-node { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.4; }
+.topo-node-copper { fill: var(--copper-soft); stroke: var(--copper); stroke-width: 1.6; }
+.topo-node-em { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.5; }
+.topo-ctrl { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.topo-wire { stroke: var(--copper); stroke-width: 2; }
+.topo-ctrl-line { stroke: var(--emerald); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.topo-arrow-copper { fill: var(--copper); }
+.topo-arrow-em { fill: var(--emerald); }
+.topo-title { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; font-family: var(--font-sans); }
+.topo-title-copper { fill: var(--copper-bright); font-size: 13px; font-weight: 800; text-anchor: middle; font-family: var(--font-sans); }
+[data-theme="light"] .topo-title-copper { fill: var(--copper); }
+.topo-title-em { fill: var(--emerald); font-size: 13px; font-weight: 800; text-anchor: middle; font-family: var(--font-sans); }
+.topo-sub { fill: var(--text-muted); font-size: 10.6px; text-anchor: middle; }
+/* Portfolio palette and project navigation */
+:root{--card:var(--surface);--copper:var(--cyan);--copper-bright:var(--cyan);--copper-soft:var(--cyan-soft)}
+[data-theme="light"]{
+  --bg:#fff;--bg-alt:#f2f6f4;--surface-2:#f4f8f6;--surface-hover:#edf5f1;
+  --text:#152c28;--text-muted:#50615d;--text-dim:#526960;
+  --border:#dce5e1;--border-strong:#c3d5ce;--header-bg:#fffffff7;
+  --emerald:#096653;--cyan:#126477;--violet:#096653;--amber:#096653;
+  --amber-soft:#e9f6f0;--cyan-soft:#e8f4f3;--violet-soft:#e9f6f0;--emerald-soft:#e9f6f0;
+  --shadow-card:0 4px 18px #143d2e08;
+}
+body{background-image:none;font-family:Arial,"Microsoft YaHei",sans-serif}
+.container{max-width:1188px}
+.section{padding:50px 0}
+.profile{display:flex;align-items:center;gap:20px;margin:18px 0}
+.profile img{border-radius:14px;border:1px solid var(--border)}
+.profile h1{font-size:clamp(34px,4vw,50px);margin:0 0 6px}
+.profile strong,.section-desc a{color:var(--emerald)}
+.section-desc a:hover{text-decoration:underline}
+.brand,.brand-name{font-family:inherit;letter-spacing:0}
+.brand-mark,.btn-primary,.scope-mode-btn.is-active,.chip-btn.is-active,
+.lightbox-close:hover,.lightbox-nav:hover{background:#096653;border-color:#096653;color:white}
+.btn-primary:hover{background:#103c33;border-color:#103c33;color:white}
+[data-theme="light"] :is(.badge,.role-badge,.tab-btn.is-active,.spec-pill,.status-pill,.link-btn,.tile-value,.site-nav a:hover){color:#096653;border-color:#cde1d9}
+[data-theme="light"] .tile-value{font-family:Arial,"Microsoft YaHei",sans-serif}
+[data-theme="light"] .toast{color:white}
+.section-idx,.status-pill,.dossier-meta .badge{display:none}
+.dossier-title,.section-title{letter-spacing:0}
+#projects{background:var(--bg-alt)}
+#projects .section-head{margin-bottom:24px}
+.dossier-head{border:0;padding:0}
+.diagram-box{padding:18px 16px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;margin-bottom:24px}
+.diagram-label{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:0 0 10px 6px}
+.diagram-label small{display:none;font-size:11px;font-weight:400;color:var(--text-muted)}
+.diagram-scroll{overscroll-behavior-x:contain;scrollbar-color:var(--border-strong) transparent;scrollbar-width:thin}
+.diagram-scroll svg{max-width:none}
+.diagram-box .topo-sub{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11px}
+.more-evidence{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:1120px){.diagram-label small{display:block}}
+@media(max-width:760px){
+  .section{padding:32px 0}
+  .profile{gap:12px}
+  .profile img{width:68px;height:auto}
+  .profile strong{font-size:15px}
+  .diagram-box{padding:12px 8px;margin:0 -6px 18px}
+  .diagram-label{flex-wrap:wrap;font-size:14px;gap:4px}
+  .section-desc{line-height:2}
+  .dossier-card{padding:16px}
+  .hero-grid,.acac-layout,.breakdown-grid,.skills-grid,.works-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid>*,.dossier-card,.scope-panel,.contact-panel,.dossier-head>*{min-width:0}
+}
+[data-theme="light"]{--chart-amber:#ac570b;--chart-blue:#2866bd}
+[data-theme="light"] .ch1{color:#99510c}
+[data-theme="light"] .ch2{color:#126477}
+@media(max-width:760px){
+  .svg-chart-box{overflow-x:auto}
+  .svg-chart-box svg{min-width:680px}
+}

@@ -99,3 +99,9 @@ figure .zoom{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
 .certificate img{height:calc(100% - 60px)}
 .certificate label{font-size:11px}
 }
+.identity{display:flex;align-items:center;gap:21px;margin:22px 0 18px}
+.identity h1{margin:0 0 6px;font-size:clamp(42px,4vw,58px)}
+.identity h2{font-size:clamp(20px,1.85vw,27px)}
+.identity .portrait{width:clamp(76px,7.5vw,98px);height:auto;border:1px solid #cddfd9;border-radius:14px}
+@media(max-width:980px){.identity{gap:12px}.identity .portrait{width:68px}.identity h2{font-size:18px}}
+@media(max-width:375px){.identity h2{font-size:16px}.identity h1{font-size:36px}.identity .portrait{width:60px}}

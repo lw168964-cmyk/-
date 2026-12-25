@@ -29,13 +29,13 @@
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     if (themeLabel) themeLabel.textContent = theme === 'dark' ? '浅色' : '暗色';
-    try { localStorage.setItem('spc-theme', theme); } catch (_) {}
+    try { localStorage.setItem('spc-green-theme', theme); } catch (_) {}
     renderPfcLlcChart(currentChartMode);
   }
 
   let savedTheme = 'light';
   try {
-    const stored = localStorage.getItem('spc-theme');
+    const stored = localStorage.getItem('spc-green-theme');
     if (stored === 'light' || stored === 'dark') savedTheme = stored;
   } catch (_) {}
 
@@ -448,8 +448,8 @@
     const textMain = getCssVar('--text') || '#e6edf5';
     const gridCol = getCssVar('--border') || 'rgba(148,163,184,0.18)';
     const emerald = getCssVar('--emerald') || '#10b981';
-    const cyan = getCssVar('--cyan') || '#22d3ee';
-    const amber = getCssVar('--amber') || '#f59e0b';
+    const cyan = getCssVar('--chart-blue') || '#22d3ee';
+    const amber = getCssVar('--chart-amber') || '#f59e0b';
     const surfaceBg = getCssVar('--surface') || '#121923';
 
     const ns = 'http://www.w3.org/2000/svg';
