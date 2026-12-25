@@ -742,7 +742,7 @@
   document.querySelectorAll('[data-open-cert]').forEach(btn => {
     btn.addEventListener('click', () => {
       openLightbox(
-        './assets/images/ti-cup-cert.jpg',
+        './assets/images/ti-cup-cert.jpg?v=public2',
         'acac',
         '2026 年全国大学生电子设计竞赛模拟电子系统设计专题赛（TI杯）全国三等奖获奖证书'
       );
