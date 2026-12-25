@@ -78,7 +78,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 76px;
 }
 
@@ -1774,3 +1774,7 @@ button {
   .lightbox { padding: 10px; }
   .lightbox-nav { width: 34px; height: 34px; font-size: 1.3rem; }
 }
+.photo {padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;width:100%}
+.photo img {width:100%;aspect-ratio:1.55;object-fit:cover}
+@media(max-width:360px){.header-inner{gap:4px}.brand .status-pill{display:none}.container{min-width:0}body{overflow-x:clip}}
+

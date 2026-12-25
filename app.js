@@ -33,7 +33,7 @@
     renderPfcLlcChart(currentChartMode);
   }
 
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
   try {
     const stored = localStorage.getItem('spc-theme');
     if (stored === 'light' || stored === 'dark') savedTheme = stored;
