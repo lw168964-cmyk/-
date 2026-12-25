@@ -60,17 +60,48 @@
 <dialog aria-label="图片预览"><button aria-label="关闭大图">×</button><img alt=""><strong></strong></dialog>
 <script>
 const shots=[['ti-cup-cert','TI 杯全国三等奖证书'],['llc-board','数字半桥 LLC 样机'],['cascade-bench','300 W 两级电源联调现场'],['acac-system','130 W AC-AC 变换器']];
-let index=0;
-const photo=document.querySelector('figure img');
-document.querySelectorAll('figcaption button').forEach((button,i)=>button.onclick=()=>{
-  index=(index+(i?1:-1)+shots.length)%shots.length;
-  const [file,title]=shots[index];
-  photo.src='assets/images/'+file+'.jpg';
-  photo.alt=title;
-  photo.closest('figure').classList.toggle('certificate',file==='ti-cup-cert');
-  photo.parentElement.setAttribute('aria-label','放大 '+title);
-  document.querySelector('figure strong').textContent=title;
-  document.querySelector('figure label').textContent='0'+(index+1)+' / 0'+shots.length;
+const carousel=document.querySelector('figure');
+const zoom=carousel.querySelector('.zoom');
+const photos=shots.map(([file,title],i)=>{
+  if(i===0)return zoom.querySelector('img');
+  const img=new Image();
+  img.alt=title;
+  img.src='assets/images/'+file+'.jpg';
+  return img;
+});
+let visible=0, requested=0, revision=0;
+async function moveSlide(step){
+  const ticket=++revision;
+  requested=(requested+step+shots.length)%shots.length;
+  const target=requested;
+  const img=photos[target];
+  carousel.setAttribute('aria-busy','true');
+  try{
+    // Keep the previous slide intact until the requested image can be painted.
+    try{await img.decode()}
+    catch{
+      if(ticket!==revision)return;
+      img.src=img.src;
+      await img.decode();
+    }
+    if(ticket!==revision)return;
+    zoom.replaceChildren(img);
+    zoom.setAttribute('aria-label','放大 '+img.alt);
+    carousel.classList.toggle('certificate',target===0);
+    carousel.querySelector('strong').textContent=img.alt;
+    carousel.querySelector('label').textContent='0'+(target+1)+' / 0'+shots.length;
+    visible=target;
+  }catch{
+    if(ticket===revision){
+      requested=visible;
+      carousel.querySelector('label').textContent='0'+(visible+1)+' / 0'+shots.length+' · 加载失败，请重试';
+    }
+  }finally{
+    if(ticket===revision)carousel.removeAttribute('aria-busy');
+  }
+}
+carousel.querySelectorAll('figcaption button').forEach((button,i)=>{
+  button.onclick=()=>moveSlide(i?1:-1);
 });
 const modal=document.querySelector('dialog');
 document.querySelectorAll('.extra, .zoom').forEach(button=>button.onclick=()=>{
